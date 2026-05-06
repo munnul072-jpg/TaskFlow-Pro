@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow Pro 🚀</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        body{
+            background:#f2f2f2;
+            font-family:Arial;
+        }
+
+        .login-container{
+            max-width:400px;
+            margin:100px auto;
+            padding:30px;
+            background:white;
+            border-radius:12px;
+            box-shadow:0 0 15px rgba(0,0,0,0.1);
+        }
+
+        .login-container h1{
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        .login-container input{
+            width:100%;
+            padding:12px;
+            margin:10px 0;
+            border:1px solid #ccc;
+            border-radius:6px;
+            font-size:16px;
+        }
+
+        .login-container button{
+            width:100%;
+            padding:12px;
+            margin-top:15px;
+            background:#007bff;
+            color:white;
+            border:none;
+            border-radius:6px;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        .login-container button:hover{
+            background:#0056b3;
+        }
+
+        .signup-link{
+            margin-top:20px;
+            text-align:center;
+        }
+
+        .signup-link a{
+            color:#007bff;
+            text-decoration:none;
+            cursor:pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <h1>TaskFlow Pro 🚀</h1>
+
+        <h3>Login</h3>
+
+        <input 
+            id="email"
+            type="email"
+            placeholder="Enter Email"
+        >
+
+        <input
+            id="password"
+            type="password"
+            placeholder="Enter Password"
+        >
+
+        <button onclick="login()">
+            Login
+        </button>
+
+        <div class="signup-link">
+
+            New user?
+
+            <a onclick="signup()">
+                Sign up here
+            </a>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        async function signup(){
+
+            const name = prompt("Enter Name");
+
+            const email = prompt("Enter Email");
+
+            const password = prompt("Enter Password");
+
+            if(!name || !email || !password){
+
+                alert("All fields required");
+
+                return;
+
+            }
+
+            try{
+
+                const res = await fetch("/api/signup",{
+
+                    method:"POST",
+
+                    headers:{
+                        "Content-Type":"application/json"
+                    },
+
+                    body:JSON.stringify({
+                        name,
+                        email,
+                        password
+                    })
+
+                });
+
+                const data = await res.json();
+
+                if(res.ok){
+
+                    alert("Signup successful! Please login.");
+
+                }else{
+
+                    alert(data.error || "Signup failed");
+
+                }
+
+            }catch(err){
+
+                alert("Error: " + err.message);
+
+            }
+
+        }
+
+    </script>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>

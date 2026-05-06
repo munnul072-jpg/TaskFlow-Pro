@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+<style>
+    .logout-btn {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: #dc3545;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+    .logout-btn:hover {
+        background: #c82333;
+    }
+    ul {
+        list-style: none;
+        padding: 0;
+        max-width: 500px;
+        margin: 20px auto;
+    }
+    li {
+        padding: 10px;
+        margin: 5px 0;
+        background: white;
+        border-radius: 5px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+</style>
+</head>
+<body>
+
+<button class="logout-btn" onclick="logout()">Logout</button>
+
+<h2>Welcome to TaskFlow Pro 🚀</h2>
+<p id="userEmail"></p>
+
+<input id="title" placeholder="Task Title">
+<select id="priority">
+  <option>Low</option>
+  <option>Medium</option>
+  <option>High</option>
+</select>
+
+<button onclick="createTask()">Create Task</button>
+
+<h3>🔍 Search</h3>
+<input id="search" placeholder="Search tasks..." oninput="loadTasks()">
+
+<ul id="taskList"></ul>
+
+<script>
+    function logout() {
+        localStorage.removeItem('token');
+        localStorage.removeItem('userEmail');
+        window.location = 'index.html';
+    }
+    
+    // Show user email
+    const userEmail = localStorage.getItem('userEmail');
+    if (userEmail) {
+        document.getElementById('userEmail').innerHTML = `Logged in as: ${userEmail}`;
+    }
+    
+    // Check if logged in
+    if (!localStorage.getItem('token')) {
+        window.location = 'index.html';
+    }
+</script>
+<script src="app.js"></script>
+</body>
+</html>
